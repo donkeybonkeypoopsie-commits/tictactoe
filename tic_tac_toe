@@ -1,0 +1,199 @@
+#include <stdio.h> 
+#include <stdlib.h> 
+#include <time.h> 
+#include <stdbool.h> 
+
+const int SIZE = 9; 
+const char SPACE = ' '; 
+const char PLAYER = 'O'; 
+const char COMPUTER = 'X'; 
+
+void init_board(char board[]);
+void display_board(const char board[]);
+void print_header(void);
+bool is_winner(const char board[], char player);
+char other_player(char current_player);
+int get_human_move(const char board[]);
+int get_computer_move (const char board[]);
+void take_turn(char board[], char current_player);
+void play_game(void);
+bool play_again(void);
+
+
+void init_board(char board[]) { 
+    for (int i = 0; i < SIZE; i++) { 
+        board[i] = SPACE; 
+        }
+    }
+  
+        void print_header(void) { 
+            printf("=====================================\n"); 
+            printf("        TIC-TAC-TOE vs COMPUTER      \n"); 
+            printf("=====================================\n"); 
+            printf("You are O and you go first. The computer is X.\n"); 
+            printf("On your turn, type the number of an empty square: \n"); 
+        } 
+
+    void display_board(const char board[]) {
+    char c[SIZE];
+        for (int i = 0; i < SIZE; i++) {
+            if (board[i] == SPACE) {
+                c[i] = '0' + i;
+            }
+            else {
+                c[i] = board[i];
+            }
+        }
+            printf("\n"); 
+            printf(" %c | %c | %c \n", c[0], c[1], c[2]); 
+            printf("---+---+---\n"); 
+            printf(" %c | %c | %c \n", c[3], c[4], c[5]); 
+            printf("---+---+---\n"); 
+            printf(" %c | %c | %c \n", c[6], c[7], c[8]); 
+            printf("\n"); 
+        }
+
+        char other_player(char current_player) {
+            if(current_player == PLAYER ) {
+                return COMPUTER;
+            } 
+            else {
+                return PLAYER;
+            }
+        }
+
+        int get_human_move(const char board[]) {
+            int move;
+            bool valid = false;
+
+            while (valid == false) {
+                printf("Your turn (O). Enter a square number (0-8): \n");
+                   if (scanf("%d", &move) != 1) {
+                    printf("Invalid input. Please use a number.\n");
+                    while (getchar() != '\n') {
+                        
+                    }
+                    continue;
+                   }
+                if (move < 0 || move >= SIZE) {
+                    printf("Invalid square, choose a number between 0 and 8.\n");
+                }
+                else if(board[move] != SPACE) {
+                    printf("That square is already taken. Choose an empty one.\n");
+                }
+                else {
+                    valid = true;
+                }
+                }
+            return move;
+        }
+
+
+
+
+        int get_computer_move(const char board[]) {
+            int move;
+           do {
+                move = rand() % SIZE; //gives a numbeer from 0 - 8 
+            }
+             while (board[move] != SPACE);
+             return move;
+        }
+
+bool is_winner(const char board[], char player) {
+
+    if((board[0] == player && board[1] == player && board [2] == player) || (board[3] == player && board[4] == player && board [5] == player) || (board[6] == player && board[7] == player && board [8] == player)) {
+        return true;
+    }
+    if((board[0] == player && board[3] == player && board [6] == player) || (board[1] == player && board[4] == player && board [7] == player) || (board[2] == player && board[5] == player && board [8] == player)) {
+        return true;
+}
+    if((board[0] == player && board[4] == player && board [8] == player) || (board[2] == player && board[4] == player && board [6] == player)) {
+        return true;
+    }
+
+    else {
+        return false;
+    }
+}
+
+void take_turn(char board[], char current_player) {
+    int move;
+    
+    if(current_player == PLAYER) {
+        move = get_human_move(board);
+        board[move] = PLAYER;
+    }
+    else {
+        printf("Computer (X) is thinking...\n");
+        move = get_computer_move(board);
+        board[move] = COMPUTER;
+        printf("Computer (X) chose square %d. Your move next!\n", move);
+    }
+}
+
+void play_game(void) {
+    char board[SIZE];
+    init_board(board);
+
+    print_header();
+    display_board(board);
+
+    char current_player = PLAYER;
+    
+
+    for (int turn = 0; turn < SIZE; turn++) {
+        take_turn(board, current_player);
+        display_board(board);
+        
+
+        if(is_winner(board, current_player) == true) {
+            if(current_player == PLAYER) {
+                printf("Congratulations! You Won.\n");
+            }
+            else {
+                printf("Computer wins.\n");
+            }
+            break;
+
+        }
+        else if(turn == SIZE -1) {
+            printf("It's a draw.\n");
+        }
+        else {
+            current_player = other_player(current_player);
+        }
+    }
+}
+
+bool play_again(void) {
+    char choice;
+    while(true) {
+        printf("Do you want to play another game? Type (Y) for yes or (Q) to quit. ");
+        scanf(" %c", &choice);
+
+        if(choice == 'y' || choice == 'Y') {
+            return true;
+        }
+        else if(choice == 'q' || choice == 'Q') {
+            return false;
+        }
+        else {
+            printf("Invalid choice. Enter 'Y' to play again or 'Q' to quit.\n");
+
+        }
+        }
+    }
+
+
+int main(void) {
+    srand((unsigned int)time(NULL));
+
+    do {
+        play_game();
+    }
+    while (play_again());
+
+    printf("Thanks for playing. Goodbye.\n");
+    return 0;
+}
