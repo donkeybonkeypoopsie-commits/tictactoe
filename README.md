@@ -20,9 +20,7 @@ The code is also broken down into individual functions to help with the organiza
 
 **How to Run**
 ---
-To run this code, compile it on your PC using the following steps:
-1. type gcc (file name.c) -o (file name)
-2. type ./(filename)
+To run this code, compile it on your PC, then:
 
 The screen will display a tic-tac-toe board with numbers ranging from 0-8 in each empty square. You will be player O and go first each time while the computer is X. To play, follow the printed out instructions and type in the number corresponding to the square you want to select. You and the computer will take turns selecting squares until someone wins or the game results in a draw. To play again you can type Y or Q to quit. 
 
