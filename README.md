@@ -11,7 +11,14 @@ This code consists of bools, loops and if/and statements each serving a specific
 
 While writing and testing the code, I also noticed that it would be stuck in an infinite loop if a letter was inputed so that is what the following line of code was implemented for:
 
- if (scanf("%d", &move) != 1) {
+                ```
+                if (scanf("%d", &move) != 1) {
+                    printf("Invalid input. Please use a number.\n");
+                    while (getchar() != '\n') {
+                    }
+                    continue;
+                   }
+                   ```
 
  This checks if the inputted variable is valid (a number 0-8) and will display a message for the player to input a number if not.
 
